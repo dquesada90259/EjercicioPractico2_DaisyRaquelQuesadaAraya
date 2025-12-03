@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+<div class="container mt-5">
+    <h2>Ingreso al Sistema</h2>
+
+    <form th:action="@{/login}" method="post">
+        <div class="mb-2">
+            <label>Email:</label>
+            <input type="text" name="username" class="form-control" required/>
+        </div>
+        <div class="mb-2">
+            <label>Contraseña:</label>
+            <input type="password" name="password" class="form-control" required/>
+        </div>
+        <button type="submit" class="btn btn-primary">Ingresar</button>
+    </form>
+
+    <div th:if="${param.error}" class="alert alert-danger mt-2">
+        Usuario o contraseña incorrectos
+    </div>
+
+    <div th:if="${param.logout}" class="alert alert-success mt-2">
+        Sesión cerrada correctamente
+    </div>
+</div>
+</body>
+</html>
+

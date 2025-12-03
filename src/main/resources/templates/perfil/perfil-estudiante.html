@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head><title>Perfil</title></head>
+<body layout:decorate="~{layout}">
+<div layout:fragment="contenido">
+
+    <h2>Mi Perfil</h2>
+    <p>Bienvenido: <span th:text="${usuario}"></span></p>
+
+</div>
+</body>
+</html>

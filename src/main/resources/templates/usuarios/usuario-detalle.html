@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head><title>Detalle Usuario</title></head>
+<body layout:decorate="~{layout}">
+<div layout:fragment="contenido">
+
+    <h2>Detalle del Usuario</h2>
+
+    <p><b>Nombre:</b> <span th:text="${usuario.nombre}"></span></p>
+    <p><b>Apellido:</b> <span th:text="${usuario.apellido}"></span></p>
+    <p><b>Email:</b> <span th:text="${usuario.email}"></span></p>
+    <p><b>Rol:</b> <span th:text="${usuario.rol.nombre}"></span></p>
+
+    <a th:href="@{/usuarios}" class="btn btn-secondary">Volver</a>
+
+</div>
+</body>
+</html>

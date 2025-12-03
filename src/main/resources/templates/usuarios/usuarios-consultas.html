@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+    <title>Consultas de Usuarios</title>
+</head>
+<body>
+    <div layout:fragment="contenido">
+        <h2>Consultas Avanzadas de Usuarios</h2>
+
+        <h4>Usuarios por Rol (ESTUDIANTE)</h4>
+        <ul>
+            <li th:each="u : ${usuariosPorRol}" th:text="${u.nombre} + ' ' + ${u.apellido} + ' (' + ${u.email} + ')'"></li>
+        </ul>
+
+        <h4>Usuarios creados últimos 30 días</h4>
+        <ul>
+            <li th:each="u : ${usuariosPorFecha}" th:text="${u.nombre} + ' ' + ${u.apellido} + ' - ' + ${u.fechaCreacion}"></li>
+        </ul>
+
+        <h4>Usuarios que coinciden con "ana"</h4>
+        <ul>
+            <li th:each="u : ${usuariosPorNombreEmail}" th:text="${u.nombre} + ' ' + ${u.apellido} + ' (' + ${u.email} + ')'"></li>
+        </ul>
+
+        <h4>Total Activos: <span th:text="${totalActivos}"></span></h4>
+        <h4>Total Inactivos: <span th:text="${totalInactivos}"></span></h4>
+
+        <h4>Usuarios Ordenados por Fecha de Creación</h4>
+        <ul>
+            <li th:each="u : ${usuariosOrdenados}" th:text="${u.fechaCreacion} + ' - ' + ${u.nombre} + ' ' + ${u.apellido}"></li>
+        </ul>
+    </div>
+</body>
+</html>
